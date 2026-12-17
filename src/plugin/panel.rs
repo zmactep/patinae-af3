@@ -250,24 +250,13 @@ impl Panel {
                 input.msa_controls(controls);
             }
         }
-        let mut actions = vec![
-            PanelControlNode::new(Text {
-                id: "limit".into(),
-                text: "4+ tokens · GPU limited".into(),
-            })
-            .grow(1.0),
-        ];
         if self.entities.len() < CHAIN_IDS.len() {
-            actions.push(
-                PanelControlNode::new(Button {
-                    id: "add-chain".into(),
-                    label: "+ Add entity".into(),
-                    primary: false,
-                })
-                .grow(2.0),
-            );
+            controls.push(Button {
+                id: "add-chain".into(),
+                label: "+ Add entity".into(),
+                primary: false,
+            });
         }
-        controls.push(Row(PanelRow::new("chain-actions", actions)));
     }
 
     fn command(&self) -> Result<String, String> {
@@ -591,6 +580,14 @@ fn mixed_entities_round_trip_without_exposing_smiles_to_the_repl() {
 #[test]
 fn one_sequence_per_field_and_shared_limits() {
     let mut panel = Panel::new(Status::default());
+    let can_add = |panel: &Panel| {
+        let mut controls = Vec::new();
+        panel.entity_controls(&mut controls);
+        controls
+            .iter()
+            .any(|c| matches!(c, PanelControl::Button { id, .. } if id == "add-chain"))
+    };
+    assert!(can_add(&panel));
     panel.on_control("chain-0", PanelValue::Text("ACDE".into()));
     panel.on_control("add-chain", PanelValue::None);
     for bad in [" ", "AC:DE", "AX"] {
@@ -614,12 +611,9 @@ fn one_sequence_per_field_and_shared_limits() {
         panel.on_control("add-chain", PanelValue::None);
     }
     assert_eq!(panel.entities.len(), CHAIN_IDS.len());
-    let mut controls = Vec::new();
-    panel.entity_controls(&mut controls);
-    let Some(PanelControl::Row(actions)) = controls.last() else {
-        panic!("missing chain actions")
-    };
-    assert_eq!(actions.children.len(), 1);
+    assert!(!can_add(&panel));
+    panel.on_control("remove-1", PanelValue::None);
+    assert!(can_add(&panel));
 }
 
 #[test]
