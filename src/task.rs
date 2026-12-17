@@ -43,16 +43,49 @@ impl Kind {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+pub enum MsaSource {
+    A3m(String),
+    Mmseqs(String),
+}
+
+impl MsaSource {
+    fn validate(&self) -> Result<(), String> {
+        match self {
+            Self::A3m(path) if path.trim().is_empty() || path.contains('\0') => {
+                Err("Enter an A3M file path".into())
+            }
+            Self::A3m(_) => Ok(()),
+            Self::Mmseqs(url) => {
+                let valid = url.parse::<ureq::http::Uri>().is_ok_and(|uri| {
+                    matches!(uri.scheme_str(), Some("http" | "https"))
+                        && uri.host().is_some_and(|host| !host.is_empty())
+                        && !url.contains(['@', '?', '#', '\\'])
+                });
+                if valid {
+                    Ok(())
+                } else {
+                    Err("Enter an HTTP(S) MMseqs2 base URL without credentials or query".into())
+                }
+            }
+        }
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Entity {
     pub kind: Kind,
     pub value: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub msa: Option<MsaSource>,
 }
 
 impl Entity {
-    pub fn new(kind: Kind, value: &str) -> Self {
+    pub fn new(kind: Kind, value: impl Into<String>) -> Self {
         Self {
             kind,
-            value: value.to_owned(),
+            value: value.into(),
+            msa: None,
         }
     }
 
@@ -63,43 +96,64 @@ impl Entity {
                 .map(|chain| Self::new(Kind::Protein, chain))
                 .collect());
         }
-        input
-            .split_whitespace()
-            .map(|field| {
-                let (tag, value) = field
-                    .split_once('=')
-                    .ok_or("Expected type=value for each entity")?;
-                Self::from_field(tag, value)
-            })
-            .collect()
-    }
-
-    pub fn from_field(tag: &str, value: &str) -> Result<Self, String> {
-        // Panel input can include REPL metacharacters, e.g. '#' in a SMILES.
-        if tag == "smiles_hex" {
-            let bytes = value.as_bytes();
-            if !value.is_ascii() || !bytes.len().is_multiple_of(2) {
-                return Err("Invalid encoded SMILES".into());
-            }
-            let bytes = bytes
-                .as_chunks::<2>()
-                .0
-                .iter()
-                .map(|p| u8::from_str_radix(std::str::from_utf8(p).unwrap(), 16))
-                .collect::<Result<Vec<_>, _>>()
-                .map_err(|_| "Invalid encoded SMILES")?;
-            return Ok(Self {
-                kind: Kind::Smiles,
-                value: String::from_utf8(bytes).map_err(|_| "Invalid encoded SMILES")?,
-            });
+        let mut entities = Vec::new();
+        for field in input.split_whitespace() {
+            let (tag, value) = field
+                .split_once('=')
+                .ok_or("Expected type=value for each entity")?;
+            push_entity_field(&mut entities, tag, value)?;
         }
-        let kind = Kind::POLYMERS
-            .into_iter()
-            .chain(Kind::OTHER)
-            .find(|k| tag.eq_ignore_ascii_case(k.label()))
-            .ok_or_else(|| format!("Unknown AF3 entity type '{tag}'"))?;
-        Ok(Self::new(kind, value))
+        Ok(entities)
     }
+}
+
+// Both command syntaxes attach an MSA to the preceding protein. The panel
+// hex-encodes fields that may contain whitespace or REPL metacharacters.
+pub fn push_entity_field(entities: &mut Vec<Entity>, tag: &str, value: &str) -> Result<(), String> {
+    let source = match tag {
+        "a3m" => MsaSource::A3m(value.into()),
+        "a3m_hex" => MsaSource::A3m(decode_hex(value)?),
+        "mmseqs" => MsaSource::Mmseqs(value.into()),
+        "mmseqs_hex" => MsaSource::Mmseqs(decode_hex(value)?),
+        "smiles_hex" => {
+            entities.push(Entity::new(Kind::Smiles, decode_hex(value)?));
+            return Ok(());
+        }
+        _ => {
+            let kind = Kind::POLYMERS
+                .into_iter()
+                .chain(Kind::OTHER)
+                .find(|k| tag.eq_ignore_ascii_case(k.label()))
+                .ok_or_else(|| format!("Unknown AF3 entity type '{tag}'"))?;
+            entities.push(Entity::new(kind, value));
+            return Ok(());
+        }
+    };
+    if entities.is_empty() && matches!(source, MsaSource::A3m(_)) {
+        entities.push(Entity::new(Kind::Protein, ""));
+    }
+    let protein = entities
+        .last_mut()
+        .filter(|e| e.kind == Kind::Protein)
+        .ok_or("Place a3m= or mmseqs= after its protein")?;
+    if protein.msa.is_some() {
+        return Err("Choose one MSA source per protein".into());
+    }
+    protein.msa = Some(source);
+    Ok(())
+}
+
+fn decode_hex(value: &str) -> Result<String, String> {
+    let (pairs, rest) = value.as_bytes().as_chunks::<2>();
+    if !rest.is_empty() {
+        return Err("Invalid hex field".into());
+    }
+    let digit = |b| char::from(b).to_digit(16).ok_or("Invalid hex field");
+    let mut bytes = Vec::with_capacity(pairs.len());
+    for &[high, low] in pairs {
+        bytes.push((digit(high)? * 16 + digit(low)?) as u8);
+    }
+    String::from_utf8(bytes).map_err(|_| "Invalid UTF-8 field".into())
 }
 
 #[derive(Serialize, Deserialize)]
@@ -141,9 +195,16 @@ impl Request {
         }
         let mut residues = 0;
         let mut polymer = 0;
+        let mut pending_query = false;
         for entity in &mut self.entities {
             let text = entity.value.trim();
             let kind = entity.kind;
+            if let Some(source) = &entity.msa {
+                if kind != Kind::Protein {
+                    return Err("MSA input requires a protein chain".into());
+                }
+                source.validate()?;
+            }
             entity.value = if kind.polymer() {
                 let letter = char::from(CHAIN_IDS[polymer]);
                 polymer += 1;
@@ -156,7 +217,10 @@ impl Request {
                     Kind::Rna => b"ACGUN",
                     _ => b"ACDEFGHIKLMNPQRSTVWY",
                 };
-                if seq.is_empty() || !seq.bytes().all(|c| alphabet.contains(&c)) {
+                // The worker can infer a missing sequence from a file's first record.
+                if seq.is_empty() && matches!(entity.msa, Some(MsaSource::A3m(_))) {
+                    pending_query = true;
+                } else if seq.is_empty() || !seq.bytes().all(|c| alphabet.contains(&c)) {
                     return Err(format!(
                         "Invalid {} sequence in chain {letter}.",
                         kind.label()
@@ -191,7 +255,7 @@ impl Request {
                 field
             };
         }
-        if self.entities.iter().all(|e| e.kind.polymer()) && residues < 4 {
+        if !pending_query && self.entities.iter().all(|e| e.kind.polymer()) && residues < 4 {
             return Err("Expected at least 4 tokens".into());
         }
         if polymer == 0 && !self.entities.iter().any(|e| e.kind == Kind::Smiles) {
@@ -203,6 +267,7 @@ impl Request {
 
 #[derive(Debug)]
 pub enum Event {
+    Msa { chain: char, stage: String },
     Weights,
     Device { name: String },
     Trunk { pass: u32 },

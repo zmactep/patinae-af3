@@ -104,7 +104,7 @@ pub(super) struct Assembly {
     pub atoms: usize,
     pub polymer_bonds: Vec<(usize, usize, u8)>,
     pub links: Vec<(usize, usize, u8)>,
-    pub depth: u32,
+    pub query_rows: usize,
 }
 
 type Position = (usize, usize);
@@ -183,7 +183,7 @@ impl Assembly {
             .map(|p| p.value.as_str())
             .collect();
         let mut out = Self {
-            depth: if polymers.is_empty() || proteins.len() > 1 {
+            query_rows: if polymers.is_empty() || proteins.len() > 1 {
                 1
             } else {
                 2

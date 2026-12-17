@@ -2,7 +2,7 @@ use super::{
     Status,
     command::{DEFAULT_OBJECT, Predict},
 };
-use crate::task::{CHAIN_IDS, Entity, Kind, Request};
+use crate::task::{CHAIN_IDS, Entity, Kind, MsaSource, Request};
 use patinae_plugin::prelude::*;
 
 impl Kind {
@@ -21,19 +21,74 @@ impl Kind {
 struct EntityInput {
     // Keep the editor identity stable when an earlier entity is removed.
     id: usize,
-    kind: Kind,
     choosing_type: bool,
-    text: String,
+    entity: Entity,
 }
 
 impl EntityInput {
     fn new(id: usize) -> Self {
         Self {
             id,
-            kind: Kind::Protein,
             choosing_type: false,
-            text: String::new(),
+            entity: Entity::new(Kind::Protein, ""),
         }
+    }
+
+    fn select_msa(&mut self, mode: &str) {
+        if self.entity.kind != Kind::Protein {
+            return;
+        }
+        let source = &mut self.entity.msa;
+        match (mode, &*source) {
+            ("none", _) => *source = None,
+            ("file", Some(MsaSource::A3m(_))) | ("server", Some(MsaSource::Mmseqs(_))) => {}
+            ("file", _) => *source = Some(MsaSource::A3m(String::new())),
+            ("server", _) => *source = Some(MsaSource::Mmseqs("https://api.colabfold.com".into())),
+            _ => {}
+        }
+    }
+
+    fn msa_controls(&self, controls: &mut Vec<PanelControl>) {
+        let mode = match self.entity.msa {
+            None => "none",
+            Some(MsaSource::A3m(_)) => "file",
+            Some(MsaSource::Mmseqs(_)) => "server",
+        };
+        controls.push(PanelControl::Select {
+            id: format!("msa-{}", self.id),
+            label: "MSA".into(),
+            value: mode.into(),
+            options: vec![
+                PanelOption::new("Query only", "none"),
+                PanelOption::new("A3M file", "file"),
+                PanelOption::new("MMseqs2", "server"),
+            ],
+        });
+        let (label, value, placeholder, hint) = match &self.entity.msa {
+            None => return,
+            Some(MsaSource::A3m(path)) => (
+                "A3M path",
+                path,
+                "/path/to/query.a3m",
+                "Leave the sequence blank to use the first record.",
+            ),
+            Some(MsaSource::Mmseqs(url)) => (
+                "Server",
+                url,
+                "https://…",
+                "Predict sends this sequence to the server above.",
+            ),
+        };
+        controls.push(PanelControl::TextInput {
+            id: format!("{mode}-{}", self.id),
+            label: label.into(),
+            value: value.clone(),
+            placeholder: placeholder.into(),
+        });
+        controls.push(PanelControl::Text {
+            id: format!("hint-{}", self.id),
+            text: hint.into(),
+        });
     }
 
     fn picker(&self, letter: Option<char>) -> PanelControl {
@@ -41,7 +96,7 @@ impl EntityInput {
             PanelControlNode::new(PanelControl::Select {
                 id: format!("{id}-{}", self.id),
                 label: label.into(),
-                value: self.kind.label().into(),
+                value: self.entity.kind.label().into(),
                 options: kinds
                     .into_iter()
                     .map(|kind| PanelOption::new(kind.label(), kind.label()))
@@ -52,8 +107,8 @@ impl EntityInput {
             PanelGroup::new(
                 format!("type-{}", self.id),
                 letter.map_or_else(
-                    || self.kind.label().into(),
-                    |id| format!("Entity {id} · {}", self.kind.label()),
+                    || self.entity.kind.label().into(),
+                    |id| format!("Entity {id} · {}", self.entity.kind.label()),
                 ),
                 vec![
                     select("polymer", "Polymer", Kind::POLYMERS),
@@ -96,7 +151,7 @@ impl Panel {
     fn polymer_ids(&self) -> Vec<usize> {
         self.entities
             .iter()
-            .filter(|e| e.kind.polymer())
+            .filter(|e| e.entity.kind.polymer())
             .map(|e| e.id)
             .collect()
     }
@@ -125,13 +180,14 @@ impl Panel {
                 .map_or('?', |i| char::from(CHAIN_IDS[i]));
             s.replacen(char::from(*first), &letter.to_string(), 1)
         };
-        for row in &mut self.entities {
+        for input in &mut self.entities {
+            let row = &mut input.entity;
             match row.kind {
-                Kind::Modification => row.text = site(&row.text),
+                Kind::Modification => row.value = site(&row.value),
                 Kind::Crosslink => {
-                    if let Some((code, targets)) = row.text.split_once(':') {
+                    if let Some((code, targets)) = row.value.split_once(':') {
                         let targets = targets.split('-').map(site).collect::<Vec<_>>().join("-");
-                        row.text = format!("{code}:{targets}");
+                        row.value = format!("{code}:{targets}");
                     }
                 }
                 _ => {}
@@ -142,8 +198,13 @@ impl Panel {
     fn entity_controls(&self, controls: &mut Vec<PanelControl>) {
         use PanelControl::*;
         let mut polymer = 0;
-        let mut ligand = self.entities.iter().filter(|e| e.kind.polymer()).count();
-        for entity in &self.entities {
+        let mut ligand = self
+            .entities
+            .iter()
+            .filter(|e| e.entity.kind.polymer())
+            .count();
+        for input in &self.entities {
+            let entity = &input.entity;
             let letter = if entity.kind.polymer() {
                 polymer += 1;
                 Some(char::from(CHAIN_IDS[polymer - 1]))
@@ -153,11 +214,11 @@ impl Panel {
             } else {
                 None
             };
-            controls.push(entity.picker(letter));
+            controls.push(input.picker(letter));
             let field = TextArea(PanelTextArea::new(
-                format!("chain-{}", entity.id),
+                format!("chain-{}", input.id),
                 "",
-                &entity.text,
+                &entity.value,
                 entity.kind.placeholder(),
                 2,
                 false,
@@ -166,9 +227,9 @@ impl Panel {
                 controls.push(field);
             } else {
                 let remove = ButtonRow {
-                    id: format!("actions-{}", entity.id),
+                    id: format!("actions-{}", input.id),
                     buttons: vec![PanelButton::new(
-                        format!("remove-{}", entity.id),
+                        format!("remove-{}", input.id),
                         letter.map_or_else(
                             || format!("Remove {}", entity.kind.label()),
                             |id| format!("Remove entity {id}"),
@@ -178,12 +239,15 @@ impl Panel {
                     )],
                 };
                 controls.push(Row(PanelRow::new(
-                    format!("row-{}", entity.id),
+                    format!("row-{}", input.id),
                     vec![
                         PanelControlNode::new(field).grow(1.0),
                         PanelControlNode::new(remove).grow(0.20),
                     ],
                 )));
+            }
+            if entity.kind == Kind::Protein {
+                input.msa_controls(controls);
             }
         }
         let mut actions = vec![
@@ -213,11 +277,7 @@ impl Panel {
             .parse::<u32>()
             .map_err(|_| "Seed must be an unsigned 32-bit integer")?;
         let request = Request {
-            entities: self
-                .entities
-                .iter()
-                .map(|e| Entity::new(e.kind, &e.text))
-                .collect(),
+            entities: self.entities.iter().map(|e| e.entity.clone()).collect(),
             steps: self.steps,
             recycles: self.recycles,
             seed,
@@ -354,12 +414,23 @@ impl Panel {
                             };
                             if let Some(kind) = kinds.into_iter().find(|k| k.label() == label) {
                                 let old = self.polymer_ids();
-                                self.entities[i].kind = kind;
+                                if kind != Kind::Protein {
+                                    self.entities[i].entity.msa = None;
+                                }
+                                self.entities[i].entity.kind = kind;
                                 self.remap_sites(&old);
                                 self.entities[i].choosing_type = false;
                             }
                         }
-                        ("chain", PanelValue::Text(v)) => self.entities[i].text = v,
+                        ("chain", PanelValue::Text(v)) => self.entities[i].entity.value = v,
+                        ("msa", PanelValue::Text(mode)) => self.entities[i].select_msa(&mode),
+                        ("file" | "server", PanelValue::Text(v)) => {
+                            match (action, &mut self.entities[i].entity.msa) {
+                                ("file", Some(MsaSource::A3m(path))) => *path = v,
+                                ("server", Some(MsaSource::Mmseqs(url))) => *url = v,
+                                _ => {}
+                            }
+                        }
                         ("remove", _) if self.entities.len() > 1 => {
                             let old = self.polymer_ids();
                             self.entities.remove(i);
@@ -406,11 +477,15 @@ fn chains_follow_field_order_and_keep_their_edits_after_removal() {
     panel.on_control("chain-1", PanelValue::Text("late edit".into()));
     let mut fields = Vec::new();
     panel.entity_controls(&mut fields);
-    let PanelControl::Group(picker) = &fields[2] else {
+    let mut groups = fields
+        .iter()
+        .filter(|f| matches!(f, PanelControl::Group(_)));
+    let Some(PanelControl::Group(picker)) = groups.nth(1) else {
         panic!("missing second type selector")
     };
     assert_eq!(picker.title, "Entity B · Protein");
-    let PanelControl::Row(row) = &fields[3] else {
+    let mut rows = fields.iter().filter(|f| matches!(f, PanelControl::Row(_)));
+    let Some(PanelControl::Row(row)) = rows.nth(1) else {
         panic!("missing second chain")
     };
     let PanelControl::TextArea(area) = &row.children[0].control else {
@@ -428,7 +503,36 @@ fn chains_follow_field_order_and_keep_their_edits_after_removal() {
     panel.on_control("remove-0", PanelValue::None);
     panel.on_control("remove-2", PanelValue::None);
     assert_eq!(panel.entities.len(), 1);
-    assert_eq!(panel.entities[0].text, "d\nE");
+    assert_eq!(panel.entities[0].entity.value, "d\nE");
+}
+
+#[test]
+fn msa_stays_with_its_protein_and_survives_the_command_parser() {
+    let mut panel = Panel::new(Status::default());
+    panel.on_control("msa-0", PanelValue::Text("server".into()));
+    panel.on_control("chain-0", PanelValue::Text("ACDE".into()));
+    panel.on_control("server-0", PanelValue::Text("http://localhost:8888".into()));
+    panel.on_control("add-chain", PanelValue::None);
+    panel.on_control("msa-1", PanelValue::Text("file".into()));
+    assert!(panel.command().is_err());
+    let path = "/tmp/тест 1; quit #.a3m";
+    panel.on_control("file-1", PanelValue::Text(path.into()));
+    panel.on_control("server-1", PanelValue::Text("late edit".into()));
+    panel.on_control("msa-1", PanelValue::Text("file".into()));
+    let cmd = panel.command().unwrap();
+    assert!(!cmd.contains(['#', ';']));
+    let request = Predict::parse(cmd.strip_prefix("af3 predict ").unwrap())
+        .unwrap()
+        .request;
+    assert_eq!(
+        request.entities[0].msa,
+        Some(MsaSource::Mmseqs("http://localhost:8888".into()))
+    );
+    assert_eq!(request.entities[1].msa, Some(MsaSource::A3m(path.into())));
+    panel.on_control("remove-0", PanelValue::None);
+    assert_eq!(panel.entities[0].entity.msa, request.entities[1].msa);
+    panel.on_control("polymer-1", PanelValue::Text("DNA".into()));
+    assert!(panel.entities[0].entity.msa.is_none());
 }
 
 #[test]
@@ -539,12 +643,12 @@ fn annotations_follow_polymer_editors_and_block_dangling_sites() {
         panel.on_control(&format!("chain-{id}"), PanelValue::Text(text.into()));
     }
     panel.on_control("other-0", PanelValue::Text("SMILES".into()));
-    assert_eq!(panel.entities[3].text, "A3 SEP");
-    assert_eq!(panel.entities[4].text, "DSSO: A2 - B2");
+    assert_eq!(panel.entities[3].entity.value, "A3 SEP");
+    assert_eq!(panel.entities[4].entity.value, "DSSO: A2 - B2");
     panel.on_control("polymer-0", PanelValue::Text("Protein".into()));
-    assert_eq!(panel.entities[4].text, "DSSO: B2 - C2");
+    assert_eq!(panel.entities[4].entity.value, "DSSO: B2 - C2");
     panel.on_control("remove-1", PanelValue::None);
-    assert_eq!(panel.entities[2].text, "?3 SEP");
-    assert_eq!(panel.entities[3].text, "DSSO: ?2 - B2");
+    assert_eq!(panel.entities[2].entity.value, "?3 SEP");
+    assert_eq!(panel.entities[3].entity.value, "DSSO: ?2 - B2");
     assert!(panel.command().unwrap_err().contains("removed"));
 }

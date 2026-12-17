@@ -1,6 +1,11 @@
 //! AF3 dense atom indexing and reference-space transforms, following
 //! shared/af3/featurise/featurise.js at reference revision 259d6341.
-use super::{Normal, assembly::Assembly, chemistry::Site};
+use super::{
+    Normal,
+    assembly::Assembly,
+    chemistry::Site,
+    msa::{Chains, Msa},
+};
 
 pub const DENSE: usize = 24;
 
@@ -16,8 +21,7 @@ pub struct Features {
     pub atoms: Vec<Atom>,
     pub mask: Vec<f32>,
     pub codes: Vec<u32>,
-    pub msa: Vec<u32>,
-    pub depth: u32,
+    pub msa: Msa,
     pub ids: Vec<u32>,
     pub beta: Vec<usize>,
     pub residues: Vec<(String, bool)>,
@@ -27,11 +31,10 @@ pub struct Features {
 }
 
 impl Features {
-    pub fn from_assembly(input: Assembly, seed: u32) -> Self {
+    pub fn from_assembly(input: Assembly, seed: u32, alignments: Chains) -> Self {
         let mut random = Normal(seed);
         let mut atoms = Vec::with_capacity(input.atoms);
         let mut codes = Vec::with_capacity(input.tokens);
-        let mut msa = Vec::with_capacity(input.tokens);
         let mut residues = Vec::with_capacity(input.tokens);
         let mut beta = Vec::with_capacity(input.tokens);
         let mut spaces = Vec::with_capacity(input.tokens);
@@ -45,8 +48,6 @@ impl Features {
                 let count = if group.atomized { sites.len() } else { 1 };
                 for token in start..start + count {
                     codes.push(group.code);
-                    // Ligands have unknown restype but a gap in the query and profile.
-                    msa.push(if group.code == 20 { 21 } else { group.code });
                     residues.push((group.name.clone(), group.atomized));
                     beta.push(token * DENSE + group.beta);
                     spaces.push(space);
@@ -122,12 +123,12 @@ impl Features {
         for atom in &atoms {
             mask[atom.slot] = 1.;
         }
+        let msa = Msa::new(&codes, &ids, input.query_rows, alignments);
         Self {
             atoms,
             mask,
             codes,
             msa,
-            depth: input.depth,
             ids: ids.concat(),
             beta,
             residues,
@@ -145,7 +146,7 @@ impl Features {
             ..Default::default()
         };
         request.validate().unwrap();
-        Self::from_assembly(Assembly::build(&request, 4095).unwrap(), seed)
+        Self::from_assembly(Assembly::build(&request, 4095).unwrap(), seed, vec![])
     }
 
     pub fn condition(&self, w: &[f32]) -> Vec<f32> {
@@ -218,15 +219,15 @@ impl Features {
 
     pub fn target(&self, act: &[f32]) -> Vec<f32> {
         let mut out = vec![0.; 447 * self.codes.len()];
-        for ((r, (&code, &profile)), features) in out
+        for ((r, (&code, profile)), features) in out
             .as_chunks_mut::<447>()
             .0
             .iter_mut()
-            .zip(self.codes.iter().zip(&self.msa))
+            .zip(self.codes.iter().zip(&self.msa.profile))
             .zip(act.as_chunks::<384>().0)
         {
             r[code as usize] = 1.;
-            r[31 + profile as usize] = 1.;
+            r[31..63].copy_from_slice(profile);
             r[63..].copy_from_slice(features);
         }
         out
@@ -248,9 +249,10 @@ fn seeded_reference_motion() {
 
 #[test]
 fn query_only_alignment_depends_on_entities() {
-    assert_eq!(Features::new("AAAA", 7).depth, 2);
-    assert_eq!(Features::new("AA:AA", 7).depth, 2);
-    assert_eq!(Features::new("AA:AC", 7).depth, 1);
+    let depth = |input| Features::new(input, 7).msa.depth(&wgpu::Limits::default());
+    assert_eq!(depth("AAAA"), 2);
+    assert_eq!(depth("AA:AA"), 2);
+    assert_eq!(depth("AA:AC"), 1);
 }
 
 #[test]
@@ -259,9 +261,10 @@ fn mixed_complex_matches_reference_tokenization() {
         "protein=AKSK dna=ACGT rna=ACGU modification=A3:SEP crosslink=DSSO:A2-A4",
         42,
     );
-    assert_eq!((f.codes.len(), f.atoms.len(), f.depth), (31, 213, 2));
+    let depth = f.msa.depth(&wgpu::Limits::default());
+    assert_eq!((f.codes.len(), f.atoms.len(), depth), (31, 213, 2));
     assert_eq!(&f.codes[13..21], &[26, 28, 27, 29, 22, 24, 23, 25]);
-    assert_eq!(&f.msa[21..], &[21; 10]);
+    assert_eq!(&f.msa.draw(depth, 42, 0).0[21..31], &[21; 10]);
     assert_eq!(&f.ids[2..12], &[3; 10]);
     assert_eq!(&f.spaces[2..12], &[2; 10]);
     let edges: Vec<_> = f

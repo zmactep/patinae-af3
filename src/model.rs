@@ -8,6 +8,7 @@ mod chemistry;
 mod confidence;
 mod diffusion;
 mod features;
+mod msa;
 mod trunk;
 
 use crate::{
@@ -22,12 +23,13 @@ use std::{io, path::Path};
 
 struct Normal(u32);
 impl Normal {
+    fn uniform(&mut self) -> f64 {
+        self.0 = self.0.wrapping_mul(1664525).wrapping_add(1013904223);
+        (self.0 as f64 + 1.) / 4294967297.
+    }
+
     fn next(&mut self) -> f64 {
-        let mut uniform = || {
-            self.0 = self.0.wrapping_mul(1664525).wrapping_add(1013904223);
-            (self.0 as f64 + 1.) / 4294967297.
-        };
-        (-2. * uniform().ln()).sqrt() * (std::f64::consts::TAU * uniform()).cos()
+        (-2. * self.uniform().ln()).sqrt() * (std::f64::consts::TAU * self.uniform()).cos()
     }
     fn vector(&mut self) -> [f64; 3] {
         std::array::from_fn(|_| self.next())
@@ -113,6 +115,7 @@ pub fn predict(
     let gpu = Gpu::new()?;
     let limits = gpu.device.limits();
     let capacity = pairformer::token_capacity(&limits, 2);
+    let mut alignments = msa::files(&mut request, capacity as usize, progress)?;
     let minimum: usize = request
         .entities
         .iter()
@@ -130,20 +133,28 @@ pub fn predict(
     progress.report(Event::Device {
         name: format!("{} · {:?}", gpu.name, gpu.backend),
     })?;
+    msa::servers(&request, &mut alignments, progress)?;
     progress.report(Event::Weights)?;
     let store = weights::Store::open(directory, progress)?;
     progress.check()?;
-    let f = Features::from_assembly(input, request.seed);
+    let f = Features::from_assembly(input, request.seed, alignments);
     let model = execution::Model::new(
         &gpu,
         Parameters::open(store)?,
         n,
         f.atoms.len() as u32,
-        f.depth,
+        f.msa.depth(&limits),
     );
     progress.check()?;
     let target = atom::target(&model, &f);
-    let state = trunk::trunk(&model, &f, &target, request.recycles, progress)?;
+    let state = trunk::trunk(
+        &model,
+        &f,
+        &target,
+        request.recycles,
+        request.seed,
+        progress,
+    )?;
     let xyz = diffusion::sample(
         &model,
         &f,
@@ -247,4 +258,38 @@ fn gpu_modified_complex_matches_reference() {
     }
     assert!((out.plddt - 90.01414).abs() < 0.05);
     assert!((out.ptm - 0.421146).abs() < 0.001);
+}
+
+#[test]
+#[ignore = "requires a wgpu adapter and the user's AF3 INT5 bundle in dist/af3/weights"]
+fn gpu_deep_a3m_uses_rows_beyond_the_pair_workspace() {
+    // Same query and column profiles. Only the co-occurrences in the last
+    // rows change, well beyond what fits in the short chain's pair buffers.
+    use crate::task::{Entity, Kind, MsaSource};
+    let run = |tail: &str| {
+        let file = tempfile::NamedTempFile::new().unwrap();
+        let data = format!(
+            ">q\nACDE\n{}{}",
+            ">same\nGGGE\n".repeat(32),
+            tail.repeat(32)
+        );
+        std::fs::write(file.path(), data).unwrap();
+        let mut protein = Entity::new(Kind::Protein, "");
+        protein.msa = Some(MsaSource::A3m(file.path().display().to_string()));
+        let request = Request {
+            entities: vec![protein],
+            steps: 3,
+            ..Default::default()
+        };
+        predict(Path::new("dist/af3/weights"), request, &Progress::default()).unwrap()
+    };
+    let a = run(">x\nACGG\n>y\nGGDE\n");
+    let b = run(">x\nAGDG\n>y\nGCGE\n");
+    assert_eq!(a.atoms.len(), b.atoms.len());
+    assert!(
+        (a.plddt - b.plddt).abs() > 0.001,
+        "{} vs {}",
+        a.plddt,
+        b.plddt
+    );
 }

@@ -1,5 +1,5 @@
 //! User-facing AF3 commands shared by the Patinae console and the panel.
-use crate::task::{Entity, Kind, Request};
+use crate::task::{Entity, Kind, MsaSource, Request, push_entity_field};
 use patinae_plugin::prelude::*;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -77,7 +77,7 @@ pub(super) struct Predict {
     pub(super) request: Request,
 }
 
-// Only entities can repeat. Both syntaxes use the same defaults and validation.
+// Global prediction settings occur once, independent of the per-chain inputs.
 #[derive(Default)]
 struct Options<'a> {
     name: Option<&'a str>,
@@ -120,7 +120,7 @@ impl Predict {
             let Some((key, value)) = field.split_once('=') else {
                 return Err(format!("Expected key=value. {EXAMPLE}"));
             };
-            if key.is_empty() || value.is_empty() {
+            if key.is_empty() || (value.is_empty() && !key.eq_ignore_ascii_case("protein")) {
                 return Err(format!("Empty key or value in '{field}'. {EXAMPLE}"));
             }
             let option = match key {
@@ -129,9 +129,8 @@ impl Predict {
                 "recycles" => &mut options.recycles,
                 "seed" => &mut options.seed,
                 _ => {
-                    let entity = Entity::from_field(key, value)
+                    push_entity_field(&mut entities, key, value)
                         .map_err(|why| format!("{why}. See 'help af3' for available fields."))?;
-                    entities.push(entity);
                     continue;
                 }
             };
@@ -161,16 +160,18 @@ impl Predict {
         Self::from_fields(entities, options)
     }
 
-    /// The panel passes a single host command. Encode SMILES so REPL metacharacters
-    /// such as '#' cannot truncate it or inject another command.
+    /// Keep paths, URLs and SMILES intact across the host command parser.
     pub(super) fn command(&self) -> String {
+        fn encoded(out: &mut String, key: &str, value: &str) {
+            write!(out, " {key}_hex=").unwrap();
+            for byte in value.bytes() {
+                write!(out, "{byte:02x}").unwrap();
+            }
+        }
         let mut out = String::from("af3 predict");
         for entity in &self.request.entities {
             if entity.kind == Kind::Smiles {
-                out.push_str(" smiles_hex=");
-                for byte in entity.value.bytes() {
-                    write!(out, "{byte:02x}").unwrap();
-                }
+                encoded(&mut out, "smiles", &entity.value);
             } else {
                 write!(
                     out,
@@ -179,6 +180,11 @@ impl Predict {
                     entity.value
                 )
                 .unwrap();
+            }
+            match &entity.msa {
+                Some(MsaSource::A3m(path)) => encoded(&mut out, "a3m", path),
+                Some(MsaSource::Mmseqs(url)) => encoded(&mut out, "mmseqs", url),
+                None => {}
             }
         }
         write!(
@@ -237,6 +243,7 @@ impl Command for Af3 {
         ]
         USAGE [
             "af3 predict type=value [type=value ...] [name=ID] [steps=N] [recycles=N] [seed=N]",
+            "af3 predict protein=SEQ [a3m=PATH | mmseqs=URL] ...",
             "af3 status     Show progress or the last result",
             "af3 cancel     Stop the active prediction",
             "af3 license    Print the third-party notice"
@@ -249,15 +256,52 @@ impl Command for Af3 {
             { "seed", "int", "Unsigned 32-bit seed", "42" }
         ]
         NOTES("PREDICTION") [
-            "Place af3-int5.tar.gz in af3/weights. One sample, no external alignments or templates.",
-            "Options may appear in any order, once each. Polymer chains follow input order."
+            "Place af3-int5.tar.gz in af3/weights. One sample, no templates.",
+            "After each protein, optionally add a3m=PATH or mmseqs=URL for its unpaired MSA.",
+            "Start with a3m=PATH to read the first protein from the file. Use the panel for spaces.",
+            "Only mmseqs= sends that protein sequence to a ColabFold-compatible server.",
+            "Use name, steps, recycles and seed once each. Polymer chains follow input order."
         ]
         EXAMPLES [
+            "af3 predict a3m=query.a3m",
+            "af3 predict protein=ACDE mmseqs=https://api.colabfold.com",
             "af3 predict protein=ACDE protein=GGGG name=test_protein steps=5",
             "af3 predict protein=NLYIQWLKDGGPSSGRPPPS",
             "af3 predict protein=ACDE dna=ACGT rna=ACGU smiles=CCO",
             "af3 predict protein=AKSK modification=A3:SEP crosslink=DSSO:A2-A4"
         ]
+    }
+}
+
+#[test]
+fn msa_sources_belong_to_one_protein_only() {
+    let input = "a3m=first.a3m dna=ACGT protein=ACDE mmseqs=https://server.example/api";
+    let predict = Predict::parse(input).unwrap();
+    let restored: Predict =
+        serde_json::from_value(serde_json::to_value(&predict).unwrap()).unwrap();
+    assert_eq!(restored.request.entities, predict.request.entities);
+    assert_eq!(
+        restored.request.entities[0].msa,
+        Some(MsaSource::A3m("first.a3m".into()))
+    );
+    assert_eq!(restored.request.entities[1].msa, None);
+    assert_eq!(
+        restored.request.entities[2].msa,
+        Some(MsaSource::Mmseqs("https://server.example/api".into()))
+    );
+    for bad in [
+        "protein=ACDE a3m=data.a3m mmseqs=https://example.com",
+        "dna=ACGT a3m=data.a3m",
+        "protein=ACDE a3m=",
+        "protein=ACDE a3m_hex=f",
+        "protein=ACDE mmseqs_hex=xy",
+        "protein=ACDE a3m_hex=ff",
+        "protein=ACDE smiles_hex=+1",
+        "protein=ACDE mmseqs=file:///tmp",
+        "mmseqs=https://example.com",
+        "protein=ACDE mmseqs=https://user:pass@example.com",
+    ] {
+        assert!(Predict::parse(bad).is_err(), "{bad}");
     }
 }
 
@@ -308,7 +352,7 @@ fn repeated_proteins_preserve_order_and_settings_are_independent() {
 
 #[test]
 fn typed_inputs_keep_the_same_payload_in_scripts_and_panel_commands() {
-    let inputs = "protein=ACDE protein=GGGG dna=ACGT rna=ACGU smiles=CC(=O)O";
+    let inputs = "protein=ACDE a3m=first.a3m protein=GGGG dna=ACGT rna=ACGU smiles=CC(=O)O";
     let legacy = Predict::legacy(&format!("{inputs}, model, 12, 1, 7")).unwrap();
     let named = Predict::parse(&format!("{inputs} recycles=1 seed=7 steps=12 name=model")).unwrap();
     assert_eq!(legacy.command(), named.command());

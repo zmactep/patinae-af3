@@ -92,6 +92,7 @@ fn progress(phase: &str, message: String, counts: Option<(u32, u32)>) -> TaskPro
 
 fn task_progress(event: Event) -> TaskProgress {
     match event {
+        Event::Msa { chain, stage } => progress("MSA", format!("MSA · {chain} · {stage}"), None),
         Event::Weights => progress("Weights", "Loading AF3 weights".into(), None),
         Event::Device { name } => progress("Device", name, None),
         Event::Trunk { pass } => progress("Trunk", format!("Trunk · pass {pass}"), None),

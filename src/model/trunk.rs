@@ -1,5 +1,5 @@
-//! Sequence embedding, empty templates, query-only MSA and recycling.
-use super::{execution::*, features::Features};
+//! Sequence embedding, empty templates, MSA and recycling.
+use super::{execution::*, features::Features, msa::CHANNELS};
 use crate::{
     pairformer::{Pairformer, Workspace, pair_split},
     task::{Event, Progress},
@@ -197,16 +197,20 @@ fn msa_stack(m: &Model<'_>, pair: &[Buffer; 2], msa: &Buffer, work: &Workspace) 
 
     let mask = m.upload(&vec![1f32; rows_msa as usize]);
     let [values, left, logits, right] = work.track_buffers();
+    // A deep alignment can exceed the pair workspace on short chains.
+    let scratch = |buffer: &Buffer, floats: u32| {
+        if buffer.size() >= u64::from(floats) * size_of::<f32>() as u64 {
+            buffer.clone()
+        } else {
+            m.alloc(floats)
+        }
+    };
+    let [values, left, right] = [values, left, right].map(|b| scratch(b, rows_msa * CHANNELS));
     let keys = m.alloc(n);
     let count = m.alloc(p);
     // Bound the 32 x 32 outer product temporary to 64 MiB.
     let rows = n.min(16384 / n);
-    let outer_size = rows * n * 1024;
-    let outer = if values.size() >= u64::from(outer_size) * 4 {
-        values.clone()
-    } else {
-        m.alloc(outer_size)
-    };
+    let outer = scratch(&values, rows * n * 1024);
     for layer in 0..4 {
         let mut plan = Plan::new();
         let opm = m.weight("msa_opm", layer);
@@ -320,14 +324,21 @@ fn msa_stack(m: &Model<'_>, pair: &[Buffer; 2], msa: &Buffer, work: &Workspace) 
     }
 }
 
-fn embed(m: &Model<'_>, f: &Features, target: &Buffer, state: &State) -> Buffer {
+fn embed(
+    m: &Model<'_>,
+    f: &Features,
+    target: &Buffer,
+    state: &State,
+    seed: u32,
+    pass: u32,
+) -> Buffer {
     let n = m.n;
     let p = n * n;
 
     let w = m.weight("embed", 0);
     let left = m.alloc(n * 128);
     let right = m.alloc(n * 128);
-    let msa_target = m.alloc(n * 64);
+    let msa_target = m.alloc(n * CHANNELS);
     // Stock AF3 uses the directed CCD edges. Do not mirror this matrix.
     let bonds = if f.bonds.is_empty() {
         m.alloc(p)
@@ -340,7 +351,8 @@ fn embed(m: &Model<'_>, f: &Features, target: &Buffer, state: &State) -> Buffer 
         }
         m.upload(&edges)
     };
-    let msa = m.alloc(n * m.depth * 64);
+    let msa = m.alloc(n * m.depth * CHANNELS);
+    let (codes, deletions) = f.msa.draw(m.depth, seed, pass);
     let mut plan = Plan::new();
     op!(
         m,
@@ -372,8 +384,8 @@ fn embed(m: &Model<'_>, f: &Features, target: &Buffer, state: &State) -> Buffer 
         plan,
         embed::msa,
         linear((m.depth * n).div_ceil(64)),
-        m.upload(&f.msa.repeat(m.depth as usize)),
-        m.alloc(m.depth * n),
+        m.upload(&codes),
+        m.upload(&deletions),
         msa_target,
         w,
         msa
@@ -388,6 +400,7 @@ pub fn trunk(
     f: &Features,
     target: &Buffer,
     recycles: u32,
+    seed: u32,
     progress: &Progress,
 ) -> io::Result<State> {
     let state = State::new(m);
@@ -400,7 +413,7 @@ pub fn trunk(
     )?;
     for pass in 0..=recycles {
         progress.report(Event::Trunk { pass: pass + 1 })?;
-        let msa = embed(m, f, target, &state);
+        let msa = embed(m, f, target, &state, seed, pass);
         progress.check()?;
         template(m, &state.pair, &stack.state);
         progress.check()?;
