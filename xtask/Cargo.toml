@@ -1,0 +1,10 @@
+[package]
+name = "patinae-af3-xtask"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+serde_json = "1"
+tempfile = "3"
+zip = { version = "9.9", default-features = false, features = ["deflate-flate2-zlib-rs"] }

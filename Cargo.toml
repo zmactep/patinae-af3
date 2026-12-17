@@ -1,0 +1,23 @@
+[package]
+name = "patinae-af3-plugin"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+patinae-plugin = { git = "https://github.com/zmactep/patinae", rev = "4bd5cb23073e5b4c34df0c37c326546ac277ce13" }
+patinae-mol = { git = "https://github.com/zmactep/patinae", rev = "4bd5cb23073e5b4c34df0c37c326546ac277ce13" }
+wgpu = { version = "=30.0.2", default-features = false, features = ["std", "metal", "dx12", "vulkan", "wgsl"] }
+pollster = "0.4"
+bytemuck = "1"
+half = "2.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1"
+tar = { version = "0.4", default-features = false }
+sha2 = "0.10"
+tempfile = "3"
+sci-form-conformer = { version = "=3.3.0", default-features = false }

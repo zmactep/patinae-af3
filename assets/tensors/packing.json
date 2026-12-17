@@ -1,0 +1,1510 @@
+{
+  "target_pair": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer_conditioning_single_to_pair_cond_row_1/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_single_to_pair_cond_col_1/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_embed_pair_offsets_1/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_embed_pair_distances_1/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_embed_pair_offsets_valid/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_pair_mlp_1/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_pair_mlp_2/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_pair_mlp_3/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/pair_input_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/pair_logits_projection/weights"
+      },
+      {
+        "zeros": 52608
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_project_atom_features_for_aggr/weights"
+      }
+    ]
+  },
+  "target_blocks": {
+    "layers": 3,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderqsingle_cond_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderqsingle_cond_scale/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderqsingle_cond_scale/bias"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderqsingle_cond_bias/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderksingle_cond_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderksingle_cond_scale/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderksingle_cond_scale/bias"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderksingle_cond_bias/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderq_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderq_projection/bias"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderk_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderv_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encodergating_query/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encodertransition2/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderadaptive_zero_cond/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderadaptive_zero_cond/bias"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderffw_single_cond_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderffw_single_cond_scale/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderffw_single_cond_scale/bias"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderffw_single_cond_bias/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderffw_transition1/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderffw_transition2/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderffw_adaptive_zero_cond/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_atom_transformer_encoder/__layer_stack_with_per_layer/evoformer_conditioning_atom_transformer_encoderffw_adaptive_zero_cond/bias"
+      }
+    ]
+  },
+  "embed": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/left_single/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/right_single/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/prev_embedding_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/prev_embedding_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/prev_embedding/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/~_relative_encoding/position_activations/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/msa_activations/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/extra_msa_target_feat/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/single_activations/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/prev_single_embedding_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/prev_single_embedding_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/prev_single_embedding/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/bond_embedding/weights"
+      }
+    ]
+  },
+  "template": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/query_embedding_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/query_embedding_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/template_pair_embedding_8/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/template_pair_embedding_2/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/template_pair_embedding_3/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/template_pair_embedding_0/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/template_pair_embedding_1/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/template_pair_embedding_4/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/template_pair_embedding_5/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/template_pair_embedding_6/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/template_pair_embedding_7/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/output_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/output_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/output_linear/weights"
+      }
+    ]
+  },
+  "template_out": {
+    "layers": 2,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_outgoing/left_norm_input/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_outgoing/left_norm_input/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_outgoing/projection/weights",
+        "order": "Even"
+      },
+      {
+        "zeros": 64
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_outgoing/gate/weights",
+        "order": "Even"
+      },
+      {
+        "zeros": 64
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_outgoing/projection/weights",
+        "order": "Odd"
+      },
+      {
+        "zeros": 64
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_outgoing/gate/weights",
+        "order": "Odd"
+      },
+      {
+        "zeros": 64
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_outgoing/center_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_outgoing/center_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_outgoing/output_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "zeros": 64
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_outgoing/gating_linear/weights",
+        "order": "Transpose"
+      },
+      {
+        "zeros": 64
+      }
+    ]
+  },
+  "template_in": {
+    "layers": 2,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_incoming/left_norm_input/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_incoming/left_norm_input/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_incoming/projection/weights",
+        "order": "Even"
+      },
+      {
+        "zeros": 64
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_incoming/gate/weights",
+        "order": "Even"
+      },
+      {
+        "zeros": 64
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_incoming/projection/weights",
+        "order": "Odd"
+      },
+      {
+        "zeros": 64
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_incoming/gate/weights",
+        "order": "Odd"
+      },
+      {
+        "zeros": 64
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_incoming/center_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_incoming/center_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_incoming/output_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "zeros": 64
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/triangle_multiplication_incoming/gating_linear/weights",
+        "order": "Transpose"
+      },
+      {
+        "zeros": 64
+      }
+    ]
+  },
+  "template_grid1": {
+    "layers": 2,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention1/act_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention1/act_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention1/pair_bias_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention1/q_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention1/k_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention1/v_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention1/gating_query/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention1/output_projection/weights"
+      }
+    ]
+  },
+  "template_grid2": {
+    "layers": 2,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention2/act_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention2/act_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention2/pair_bias_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention2/q_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention2/k_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention2/v_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention2/gating_query/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_attention2/output_projection/weights"
+      }
+    ]
+  },
+  "template_transition": {
+    "layers": 2,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_transition/input_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_transition/input_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_transition/transition1/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/template_embedding/single_template_embedding/__layer_stack_no_per_layer/template_embedding_iteration/pair_transition/transition2/weights"
+      }
+    ]
+  },
+  "msa_out": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_outgoing/left_norm_input/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_outgoing/left_norm_input/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_outgoing/projection/weights",
+        "order": "Even"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_outgoing/gate/weights",
+        "order": "Even"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_outgoing/projection/weights",
+        "order": "Odd"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_outgoing/gate/weights",
+        "order": "Odd"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_outgoing/center_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_outgoing/center_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_outgoing/output_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_outgoing/gating_linear/weights",
+        "order": "Transpose"
+      },
+      {
+        "zeros": 128
+      }
+    ]
+  },
+  "msa_in": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_incoming/left_norm_input/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_incoming/left_norm_input/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_incoming/projection/weights",
+        "order": "Even"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_incoming/gate/weights",
+        "order": "Even"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_incoming/projection/weights",
+        "order": "Odd"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_incoming/gate/weights",
+        "order": "Odd"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_incoming/center_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_incoming/center_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_incoming/output_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/triangle_multiplication_incoming/gating_linear/weights",
+        "order": "Transpose"
+      },
+      {
+        "zeros": 128
+      }
+    ]
+  },
+  "msa_grid1": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention1/act_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention1/act_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention1/pair_bias_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention1/q_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention1/k_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention1/v_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention1/gating_query/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention1/output_projection/weights"
+      }
+    ]
+  },
+  "msa_grid2": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention2/act_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention2/act_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention2/pair_bias_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention2/q_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention2/k_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention2/v_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention2/gating_query/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_attention2/output_projection/weights"
+      }
+    ]
+  },
+  "msa_transition": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_transition/input_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_transition/input_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_transition/transition1/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/pair_transition/transition2/weights"
+      }
+    ]
+  },
+  "msa_opm": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/outer_product_mean/layer_norm_input/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/outer_product_mean/layer_norm_input/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/outer_product_mean/left_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/outer_product_mean/right_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/outer_product_mean/output_w"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/outer_product_mean/output_b"
+      }
+    ]
+  },
+  "msa_attention": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/msa_attention1/act_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/msa_attention1/act_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/msa_attention1/pair_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/msa_attention1/pair_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/msa_attention1/pair_logits/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/msa_attention1/v_projection/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/msa_attention1/gating_query/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/msa_attention1/output_projection/weights"
+      }
+    ]
+  },
+  "msa_update": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/msa_transition/input_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/msa_transition/input_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/msa_transition/transition1/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer/__layer_stack_no_per_layer/msa_stack/msa_transition/transition2/weights"
+      }
+    ]
+  },
+  "confidence_out": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_outgoing/left_norm_input/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_outgoing/left_norm_input/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_outgoing/projection/weights",
+        "order": "Even"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_outgoing/gate/weights",
+        "order": "Even"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_outgoing/projection/weights",
+        "order": "Odd"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_outgoing/gate/weights",
+        "order": "Odd"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_outgoing/center_norm/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_outgoing/center_norm/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_outgoing/output_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_outgoing/gating_linear/weights",
+        "order": "Transpose"
+      },
+      {
+        "zeros": 128
+      }
+    ]
+  },
+  "confidence_in": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_incoming/left_norm_input/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_incoming/left_norm_input/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_incoming/projection/weights",
+        "order": "Even"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_incoming/gate/weights",
+        "order": "Even"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_incoming/projection/weights",
+        "order": "Odd"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_incoming/gate/weights",
+        "order": "Odd"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_incoming/center_norm/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_incoming/center_norm/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_incoming/output_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/triangle_multiplication_incoming/gating_linear/weights",
+        "order": "Transpose"
+      },
+      {
+        "zeros": 128
+      }
+    ]
+  },
+  "confidence_grid1": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention1/act_norm/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention1/act_norm/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention1/pair_bias_projection/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention1/q_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention1/k_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention1/v_projection/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention1/gating_query/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention1/output_projection/weights"
+      }
+    ]
+  },
+  "confidence_grid2": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention2/act_norm/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention2/act_norm/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention2/pair_bias_projection/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention2/q_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention2/k_projection/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention2/v_projection/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention2/gating_query/weights",
+        "order": "Transpose"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_attention2/output_projection/weights"
+      }
+    ]
+  },
+  "confidence_transition": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_transition/input_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_transition/input_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_transition/transition1/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/pair_transition/transition2/weights"
+      }
+    ]
+  },
+  "confidence_single_transition": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_transition/input_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_transition/input_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_transition/transition1/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_transition/transition2/weights"
+      }
+    ]
+  },
+  "confidence_single": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_attention_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_attention_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_attention_q_projection/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_attention_q_projection/bias"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_attention_k_projection/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_attention_v_projection/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_attention_gating_query/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_attention_transition2/weights"
+      }
+    ]
+  },
+  "confidence_logits": {
+    "layers": 4,
+    "fields": [
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_pair_logits_norm/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_pair_logits_norm/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/__layer_stack_no_per_layer/confidence_pairformer/single_pair_logits_projection/weights"
+      }
+    ]
+  },
+  "transformer": {
+    "layers": 24,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformersingle_cond_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformersingle_cond_scale/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformersingle_cond_scale/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformersingle_cond_bias/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformerq_projection/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformerq_projection/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformerk_projection/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformerv_projection/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformergating_query/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformertransition2/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformeradaptive_zero_cond/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformeradaptive_zero_cond/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformerffw_single_cond_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformerffw_single_cond_scale/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformerffw_single_cond_scale/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformerffw_single_cond_bias/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformerffw_transition1/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformerffw_transition2/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformerffw_adaptive_zero_cond/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/__layer_stack_with_per_layer/transformerffw_adaptive_zero_cond/bias"
+      }
+    ]
+  },
+  "pair_norm": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/pair_cond_initial_norm/scale"
+      },
+      {
+        "zeros": 267
+      }
+    ]
+  },
+  "pair_projection": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/pair_cond_initial_projection/weights"
+      }
+    ]
+  },
+  "single_norm": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/single_cond_initial_norm/scale"
+      },
+      {
+        "zeros": 831
+      }
+    ]
+  },
+  "single_projection": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/single_cond_initial_projection/weights"
+      }
+    ]
+  },
+  "noise_projection": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/noise_embedding_initial_norm/scale"
+      },
+      {
+        "zeros": 256
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/noise_embedding_initial_projection/weights"
+      }
+    ]
+  },
+  "pair_update0": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/pair_transition_0ffw_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/pair_transition_0ffw_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/pair_transition_0ffw_transition1/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/pair_transition_0ffw_transition2/weights"
+      }
+    ]
+  },
+  "pair_update1": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/pair_transition_1ffw_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/pair_transition_1ffw_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/pair_transition_1ffw_transition1/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/pair_transition_1ffw_transition2/weights"
+      }
+    ]
+  },
+  "single_update0": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/single_transition_0ffw_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/single_transition_0ffw_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/single_transition_0ffw_transition1/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/single_transition_0ffw_transition2/weights"
+      }
+    ]
+  },
+  "single_update1": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/single_transition_1ffw_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/single_transition_1ffw_layer_norm/offset"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/single_transition_1ffw_transition1/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/single_transition_1ffw_transition2/weights"
+      }
+    ]
+  },
+  "encoder_pair": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_single_to_pair_cond_row_1/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_single_to_pair_cond_col_1/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_embed_pair_offsets_1/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_embed_pair_distances_1/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_embed_pair_offsets_valid/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_pair_mlp_1/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_pair_mlp_2/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_pair_mlp_3/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/pair_input_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/pair_logits_projection/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_lnorm_trunk_single_cond/scale"
+      },
+      {
+        "zeros": 384
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_embed_trunk_single_cond/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_lnorm_trunk_pair_cond/scale"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_embed_trunk_pair_cond/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_positions_to_features/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_project_atom_features_for_aggr/weights"
+      }
+    ]
+  },
+  "encoder_blocks": {
+    "layers": 3,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderqsingle_cond_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderqsingle_cond_scale/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderqsingle_cond_scale/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderqsingle_cond_bias/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderksingle_cond_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderksingle_cond_scale/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderksingle_cond_scale/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderksingle_cond_bias/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderq_projection/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderq_projection/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderk_projection/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderv_projection/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encodergating_query/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encodertransition2/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderadaptive_zero_cond/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderadaptive_zero_cond/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderffw_single_cond_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderffw_single_cond_scale/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderffw_single_cond_scale/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderffw_single_cond_bias/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderffw_transition1/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderffw_transition2/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderffw_adaptive_zero_cond/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_encoder/__layer_stack_with_per_layer/diffusion_atom_transformer_encoderffw_adaptive_zero_cond/bias"
+      }
+    ]
+  },
+  "embedding_norm": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/single_cond_embedding_norm/scale"
+      },
+      {
+        "zeros": 384
+      }
+    ]
+  },
+  "embedding_projection": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/single_cond_embedding_projection/weights"
+      }
+    ]
+  },
+  "pair_logits_norm": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/pair_input_layer_norm/scale"
+      }
+    ]
+  },
+  "pair_logits": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/transformer/__layer_stack_with_per_layer/pair_logits_projection/weights"
+      }
+    ]
+  },
+  "output_norm": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/output_norm/scale"
+      },
+      {
+        "zeros": 768
+      }
+    ]
+  },
+  "decoder_pair": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/pair_input_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/pair_logits_projection/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_project_token_features_for_broadcast/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_features_layer_norm/scale"
+      },
+      {
+        "zeros": 128
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_features_to_position_update/weights"
+      }
+    ]
+  },
+  "decoder_blocks": {
+    "layers": 3,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderqsingle_cond_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderqsingle_cond_scale/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderqsingle_cond_scale/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderqsingle_cond_bias/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderksingle_cond_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderksingle_cond_scale/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderksingle_cond_scale/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderksingle_cond_bias/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderq_projection/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderq_projection/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderk_projection/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderv_projection/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decodergating_query/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decodertransition2/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderadaptive_zero_cond/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderadaptive_zero_cond/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderffw_single_cond_layer_norm/scale"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderffw_single_cond_scale/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderffw_single_cond_scale/bias"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderffw_single_cond_bias/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderffw_transition1/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderffw_transition2/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderffw_adaptive_zero_cond/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_atom_transformer_decoder/__layer_stack_with_per_layer/diffusion_atom_transformer_decoderffw_adaptive_zero_cond/bias"
+      }
+    ]
+  },
+  "confidence_embed": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/confidence_head/~_embed_features/left_target_feat_project/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/~_embed_features/right_target_feat_project/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/~_embed_features/distogram_feat_project/weights"
+      }
+    ]
+  },
+  "heads": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/confidence_head/logits_ln/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/logits_ln/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/left_half_distance_logits/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/pae_logits_ln/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/pae_logits_ln/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/pae_logits/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/plddt_logits_ln/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/plddt_logits_ln/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/plddt_logits/weights"
+      },
+      {
+        "tensor": "diffuser/confidence_head/experimentally_resolved_ln/scale"
+      },
+      {
+        "tensor": "diffuser/confidence_head/experimentally_resolved_ln/offset"
+      },
+      {
+        "tensor": "diffuser/confidence_head/experimentally_resolved_logits/weights"
+      }
+    ]
+  },
+  "target_reference": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/evoformer_conditioning_embed_ref_pos/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_embed_ref_mask/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_embed_ref_charge/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_embed_ref_element/weights"
+      },
+      {
+        "tensor": "diffuser/evoformer_conditioning_embed_ref_atom_name/weights"
+      }
+    ]
+  },
+  "encoder_reference": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_embed_ref_pos/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_embed_ref_mask/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_embed_ref_charge/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_embed_ref_element/weights"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/diffusion_embed_ref_atom_name/weights"
+      }
+    ]
+  },
+  "fourier": {
+    "layers": 1,
+    "fields": [
+      {
+        "tensor": "diffuser/~/diffusion_head/fourier_embedding_weight"
+      },
+      {
+        "tensor": "diffuser/~/diffusion_head/fourier_embedding_bias"
+      }
+    ]
+  }
+}

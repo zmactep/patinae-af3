@@ -1,0 +1,9 @@
+target/
+/dist/
+node_modules/
+/weights/
+/bench/.cache/
+af3-*.tar.gz
+*-af3-*.tar.gz
+weights-*.int5.bin
+.DS_Store
